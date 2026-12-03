@@ -6,7 +6,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
-import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
@@ -17,7 +16,6 @@ import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined';
 import { useAuth } from '../../hooks/use-auth.js';
 import { useMiniSnsNavigate } from '../../hooks/use-mini-sns-navigate.js';
 import { useMiniSnsPathname } from '../../hooks/use-mini-sns-pathname.js';
-import { PORTFOLIO_URL } from '../../utils/mini-sns-path.js';
 
 /** 위에서 아래 순서대로 배치되는 메뉴 */
 const MENU_ITEMS = [
@@ -51,12 +49,6 @@ function SideMenu({ isOpen, onClose }) {
   const handleMove = (path) => {
     onClose();
     navigate(path);
-  };
-
-  /** 따로 배포된 포트폴리오 사이트로 이동 */
-  const handleGoPortfolio = () => {
-    onClose();
-    window.location.href = PORTFOLIO_URL;
   };
 
   const handleSignOut = async () => {
@@ -103,12 +95,6 @@ function SideMenu({ isOpen, onClose }) {
 
         <Box sx={{ mt: 'auto', pb: 2 }}>
           <Divider sx={{ mx: 2, mb: 1 }} />
-          { renderItem({
-            path: '#portfolio',
-            label: '포트폴리오 보러 가기',
-            icon: <ArrowBackRoundedIcon />,
-            onClick: handleGoPortfolio,
-          }) }
           { profile
             ? renderItem({ path: '#logout', label: '로그아웃', icon: <LogoutIcon />, onClick: handleSignOut })
             : renderItem({ path: '/auth', label: '로그인 / 회원가입', icon: <LoginIcon /> }) }

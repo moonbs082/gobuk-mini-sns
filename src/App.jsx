@@ -43,6 +43,8 @@ function App() {
         justifyContent: 'center',
         alignItems: isFullScreen ? 'center' : 'flex-start',
         bgcolor: isFullScreen ? 'background.paper' : 'background.default',
+        /* 어두운 바탕 위에 바로 놓이는 제목 · 아이콘은 흰색 (카드 안은 카드가 다시 검정 글자로 바꾼다) */
+        color: isFullScreen ? 'text.primary' : 'common.white',
         py: { xs: 2, md: 4 },
       }}>
         <Container maxWidth="sm" sx={{ px: { xs: 2, md: 3 } }}>

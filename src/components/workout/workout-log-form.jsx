@@ -11,6 +11,12 @@ import { toDateKey } from '../../utils/workout-schedule.js';
 const EXERCISE_NAMES = EXERCISES.map((exercise) => exercise.name);
 
 /**
+ * 날짜 · 운동 종목 칸 높이를 똑같이 맞춘다
+ * (날짜 칸은 브라우저 달력 입력, 운동 종목 칸은 자동완성 입력이라 기본 높이가 서로 다르게 계산된다)
+ */
+const FIELD_HEIGHT_SX = { '& .MuiInputBase-root': { height: 56, boxSizing: 'border-box' } };
+
+/**
  * 숫자 입력값 → 숫자 또는 null
  * @param {string} value - 입력값
  * @returns {number|null}
@@ -67,6 +73,7 @@ function WorkoutLogForm({ isSubmitting = false, onSubmit }) {
             onChange={ (event) => setWorkoutDate(event.target.value) }
             slotProps={{ inputLabel: { shrink: true } }}
             required
+            sx={ FIELD_HEIGHT_SX }
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 7 }}>
@@ -75,7 +82,15 @@ function WorkoutLogForm({ isSubmitting = false, onSubmit }) {
             options={ EXERCISE_NAMES }
             inputValue={ exercise }
             onInputChange={ (_event, value) => setExercise(value) }
-            renderInput={ (params) => <TextField { ...params } label="운동 종목" required slotProps={{ htmlInput: { ...params.inputProps, maxLength: 50 } }} /> }
+            renderInput={ (params) => (
+              <TextField
+                { ...params }
+                label="운동 종목"
+                required
+                slotProps={{ htmlInput: { ...params.inputProps, maxLength: 50 } }}
+                sx={ FIELD_HEIGHT_SX }
+              />
+            ) }
           />
         </Grid>
         <Grid size={{ xs: 4 }}>

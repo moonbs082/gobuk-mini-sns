@@ -54,7 +54,7 @@ function MyPage() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <Paper elevation={ 0 } sx={{ ...paperSx, bgcolor: 'primary.main', color: 'common.white', borderColor: 'primary.main' }}>
+      <Paper elevation={ 0 } sx={{ ...paperSx, bgcolor: 'primary.main', color: 'common.white', borderColor: 'grey.800' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Avatar
             src={ profile.avatar_url || undefined }

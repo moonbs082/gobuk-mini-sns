@@ -96,7 +96,7 @@ function PostDetailPage() {
 
   return (
     <Box>
-      <IconButton aria-label="뒤로 가기" onClick={ () => navigate(-1) } sx={{ mb: 1, ml: -1 }}>
+      <IconButton aria-label="뒤로 가기" onClick={ () => navigate(-1) } sx={{ mb: 1, ml: -1, color: 'inherit' }}>
         <ArrowBackIosNewIcon fontSize="small" />
       </IconButton>
 

@@ -21,7 +21,7 @@ function PageTitle({ title, subtitle, action }) {
           { title }
         </Typography>
         { subtitle && (
-          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+          <Typography variant="body2" sx={{ color: 'grey.400', mt: 0.5 }}>
             { subtitle }
           </Typography>
         ) }

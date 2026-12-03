@@ -10,12 +10,22 @@ import * as THREE from 'three';
 /** 점토 질감 공통 설정 (금속감 없이 은은한 광택) */
 const CLAY = { roughness: 0.48, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.55, sheen: 0.3, sheenRoughness: 0.6 };
 
-/** 몸 표면 재질 (tone 이름 → 재질) */
-export const BODY_SURFACE_MATERIALS = {
-  base: new THREE.MeshPhysicalMaterial({ color: '#b9b9b9', sheenColor: '#ffffff', ...CLAY }),
-  primary: new THREE.MeshPhysicalMaterial({ color: '#d9443f', sheenColor: '#ffd1cf', ...CLAY }),
-  secondary: new THREE.MeshPhysicalMaterial({ color: '#e7928d', sheenColor: '#ffe3e1', ...CLAY }),
+/** 몸 표면 색 (tone 이름 → 색): 기본 회색 / 주동근 빨강 / 보조근 연한 빨강 */
+export const BODY_TONE_COLORS = {
+  base: '#b9b9b9',
+  primary: '#d9443f',
+  secondary: '#e7928d',
 };
+
+/** 몸 표면 재질 (tone 이름 → 재질) - 손 조각에 사용 */
+export const BODY_SURFACE_MATERIALS = {
+  base: new THREE.MeshPhysicalMaterial({ color: BODY_TONE_COLORS.base, sheenColor: '#ffffff', ...CLAY }),
+  primary: new THREE.MeshPhysicalMaterial({ color: BODY_TONE_COLORS.primary, sheenColor: '#ffd1cf', ...CLAY }),
+  secondary: new THREE.MeshPhysicalMaterial({ color: BODY_TONE_COLORS.secondary, sheenColor: '#ffe3e1', ...CLAY }),
+};
+
+/** 베이스메시 몸 재질 - 정점마다 색(근육 강조)을 칠하므로 재질 색은 흰색 */
+export const BODY_SKIN_MATERIAL = new THREE.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, sheenColor: '#ffffff', ...CLAY });
 
 /** 기구 재질 (tone 이름 → 재질) */
 export const EQUIPMENT_MATERIALS = {

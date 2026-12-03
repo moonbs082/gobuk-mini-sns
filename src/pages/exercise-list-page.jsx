@@ -31,9 +31,15 @@ function ExerciseListPage() {
               key={ option.value }
               label={ option.label }
               onClick={ () => setPart(option.value) }
-              color={ part === option.value ? 'primary' : 'default' }
+              color={ part === option.value ? 'secondary' : 'default' }
               variant={ part === option.value ? 'filled' : 'outlined' }
-              sx={{ fontWeight: 700, height: 36, flexShrink: 0 }}
+              sx={{
+                fontWeight: 700,
+                height: 36,
+                flexShrink: 0,
+                /* 어두운 바탕 위라 선택 안 된 칩은 흰 글자 · 회색 테두리 */
+                ...(part !== option.value && { color: 'common.white', borderColor: 'grey.600' }),
+              }}
             />
           )) }
         </Box>

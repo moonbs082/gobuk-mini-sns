@@ -4,9 +4,6 @@
  */
 export const MINI_SNS_BASE = '';
 
-/** 만든 사람의 포트폴리오 사이트 주소 (메뉴의 '포트폴리오 보러 가기') */
-export const PORTFOLIO_URL = 'https://moonbs082.github.io/gobuk-portfolio/';
-
 /**
  * mini_sns 내부 경로('/posts')를 실제 라우터 경로로 변환
  * @param {string} path - mini_sns 내부 경로

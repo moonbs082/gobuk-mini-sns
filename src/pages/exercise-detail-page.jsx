@@ -33,7 +33,7 @@ function ExerciseDetailPage() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
       <Box>
-        <IconButton aria-label="뒤로 가기" onClick={ () => navigate(-1) } sx={{ mb: 1, ml: -1 }}>
+        <IconButton aria-label="뒤로 가기" onClick={ () => navigate(-1) } sx={{ mb: 1, ml: -1, color: 'inherit' }}>
           <ArrowBackIosNewIcon fontSize="small" />
         </IconButton>
         <PageTitle title={ exercise.name } subtitle={ `${exercise.equipment} · ${exercise.level}` } />
@@ -72,7 +72,7 @@ function ExerciseDetailPage() {
         </Box>
       </Paper>
 
-      <Paper elevation={ 0 } sx={{ ...paperSx, bgcolor: 'primary.main', color: 'common.white', borderColor: 'primary.main' }}>
+      <Paper elevation={ 0 } sx={{ ...paperSx, bgcolor: 'primary.main', color: 'common.white', borderColor: 'grey.800' }}>
         <SectionTitle>이 운동을 하면 좋아지는 점</SectionTitle>
         <Box component="ul" sx={{ m: 0, pl: 2.5, lineHeight: 1.8 }}>
           { exercise.benefits.map((benefit) => <li key={ benefit }>{ benefit }</li>) }

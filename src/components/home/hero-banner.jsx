@@ -1,9 +1,9 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import TurtleHeroArt from './turtle-hero-art.jsx';
+import heroImage from '../../assets/hero-agamemnon.jpg';
 
 /**
- * HeroBanner 컴포넌트 - 홈 최상단 "Building Healthy Muscles" 타이틀 + 거북이 배경
+ * HeroBanner 컴포넌트 - 홈 최상단 "Building Healthy Muscles" 타이틀 + 아가멤논 사진 배경
  *
  * Props:
  * @param {string} greeting - 타이틀 아래 인사 문구 [Optional, 기본값: '오늘의 운동이 내일의 몸을 만듭니다']
@@ -23,16 +23,24 @@ function HeroBanner({ greeting = '오늘의 운동이 내일의 몸을 만듭니
         borderRadius: { xs: 0, sm: 4 },
       }}
     >
-      <TurtleHeroArt
+      <Box
+        component="img"
+        src={ heroImage }
+        alt="오디세이 아가멤논"
         sx={{
           position: 'absolute',
           left: 0,
           right: 0,
-          top: { xs: 8, md: 0 },
+          top: 0,
           mx: 'auto',
           width: '100%',
-          maxWidth: 520,
-          height: { xs: 240, md: 300 },
+          maxWidth: 560,
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: 'center 36%',
+          /* 좌우 끝을 배경색으로 자연스럽게 녹인다 */
+          maskImage: 'linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent)',
+          WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent)',
         }}
       />
       <Box
