@@ -1,6 +1,6 @@
 /**
  * mini_sns 화면 경로 기준점
- * - 독립 사이트(https://moonbs082.github.io/mini_sns/)로 분리되어 루트('')에서 동작한다.
+ * - 독립 사이트(https://moonbs082.github.io/gobuk-mini-sns/)로 분리되어 루트('')에서 동작한다.
  */
 export const MINI_SNS_BASE = '';
 
