@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -11,32 +11,36 @@ import SelectAllBanner from '../components/onboarding/select-all-banner.jsx';
 import StepLayout from '../components/onboarding/step-layout.jsx';
 import { useAuth } from '../hooks/use-auth.js';
 import { useBodyProfile } from '../hooks/use-body-profile.js';
+import { useMiniSnsNavigate } from '../hooks/use-mini-sns-navigate.js';
 import {
   BODY_PART_OPTIONS,
+  FITNESS_LEVEL_OPTIONS,
   GENDER_OPTIONS,
   GOAL_OPTIONS,
   toGoalList,
   WEEKLY_COUNT_OPTIONS,
 } from '../utils/body-analysis.js';
+import { toMiniSnsPath } from '../utils/mini-sns-path.js';
 
 const ALL_GOAL_VALUES = GOAL_OPTIONS.map((option) => option.value);
 const ALL_BODY_PART_VALUES = BODY_PART_OPTIONS.map((option) => option.value);
 
-const TOTAL_STEPS = 8;
-const ANALYZE_STEP = 7;
+const TOTAL_STEPS = 9;
+const ANALYZE_STEP = 8;
 
 const INITIAL_BODY = {
   gender: '',
   heightCm: 170,
   weightKg: 65,
   age: 25,
+  fitnessLevel: '',
   goal: [],
   targetParts: [],
   weeklyCount: 0,
 };
 
 /**
- * OnboardingPage - 첫 페이지: 성별 → 키 → 몸무게 → 나이 → 운동 목표 → 키우고 싶은 부위 → 주간 운동 횟수 → 분석 완료
+ * OnboardingPage - 첫 페이지: 성별 → 키 → 몸무게 → 나이 → 운동 수준 → 운동 목표 → 키우고 싶은 부위 → 주간 운동 횟수 → 분석 완료
  * 각 화면에서 선택 후 하단 "계속" 버튼으로 다음 화면으로 넘어간다.
  *
  * Props: 없음
@@ -45,7 +49,7 @@ const INITIAL_BODY = {
  * <Route path="/onboarding" element={ <OnboardingPage /> } />
  */
 function OnboardingPage() {
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
   const { profile } = useAuth();
   const { body: savedBody, saveBody, errorMessage } = useBodyProfile();
   const [stepIndex, setStepIndex] = useState(0);
@@ -117,6 +121,17 @@ function OnboardingPage() {
       isValid: true,
       content: (
         <NumberPicker value={ body.age } min={ 10 } max={ 80 } unit="세" onChange={ (value) => updateBody('age', value) } />
+      ),
+    },
+    {
+      title: '본인의 운동 수준은 어느 정도라고 생각하나요?',
+      isValid: Boolean(body.fitnessLevel),
+      content: (
+        <OptionList
+          options={ FITNESS_LEVEL_OPTIONS }
+          value={ body.fitnessLevel }
+          onChange={ (value) => updateBody('fitnessLevel', value) }
+        />
       ),
     },
     {
@@ -205,7 +220,7 @@ function OnboardingPage() {
         { stepIndex === 0 && !profile && (
           <Box sx={{ textAlign: 'center', mt: 4, fontSize: '0.9rem', color: 'text.secondary' }}>
             이미 계정이 있나요?{ ' ' }
-            <Link component={ RouterLink } to="/auth" color="secondary" sx={{ fontWeight: 700 }}>
+            <Link component={ RouterLink } to={ toMiniSnsPath('/auth') } color="secondary" sx={{ fontWeight: 700 }}>
               로그인
             </Link>
           </Box>

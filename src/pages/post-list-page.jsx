@@ -1,9 +1,9 @@
-import { useNavigate } from 'react-router-dom';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import AddIcon from '@mui/icons-material/Add';
 import PageTitle from '../components/common/page-title.jsx';
 import PostFeed from '../components/post/post-feed.jsx';
+import { useMiniSnsNavigate } from '../hooks/use-mini-sns-navigate.js';
 
 /**
  * PostListPage - 커뮤니티 게시물 목록 (오운완 인증 · 운동 이야기)
@@ -14,7 +14,7 @@ import PostFeed from '../components/post/post-feed.jsx';
  * <Route path="/posts" element={ <PostListPage /> } />
  */
 function PostListPage() {
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
 
   return (
     <Box>

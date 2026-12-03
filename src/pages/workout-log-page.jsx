@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -13,6 +12,7 @@ import WorkoutLogList from '../components/workout/workout-log-list.jsx';
 import { useBodyProfile } from '../hooks/use-body-profile.js';
 import { useWorkoutLogs } from '../hooks/use-workout-logs.js';
 import { buildWeeklySchedule } from '../utils/workout-schedule.js';
+import { useMiniSnsNavigate } from '../hooks/use-mini-sns-navigate.js';
 
 /**
  * WorkoutLogPage - 개인 운동 기록표 (이번 주 계획 달성 현황 + 기록 추가 + 날짜별 기록)
@@ -23,7 +23,7 @@ import { buildWeeklySchedule } from '../utils/workout-schedule.js';
  * <Route path="/workout-log" element={ <RequireAuth><WorkoutLogPage /></RequireAuth> } />
  */
 function WorkoutLogPage() {
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
   const { body } = useBodyProfile();
   const { logs, doneDateKeys, isLoading, errorMessage, addLog, deleteLog } = useWorkoutLogs();
   const [isSubmitting, setIsSubmitting] = useState(false);

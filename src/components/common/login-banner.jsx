@@ -1,8 +1,8 @@
-import { useNavigate } from 'react-router-dom';
 import Avatar from '@mui/material/Avatar';
 import ButtonBase from '@mui/material/ButtonBase';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlineOutlined';
 import { useAuth } from '../../hooks/use-auth.js';
+import { useMiniSnsNavigate } from '../../hooks/use-mini-sns-navigate.js';
 
 /**
  * LoginBanner 컴포넌트 - 우측 상단 원형 로그인 배너
@@ -16,7 +16,7 @@ import { useAuth } from '../../hooks/use-auth.js';
  */
 function LoginBanner() {
   const { profile } = useAuth();
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
 
   return (
     <ButtonBase

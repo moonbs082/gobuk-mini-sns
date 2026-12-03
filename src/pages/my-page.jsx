@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -22,6 +21,7 @@ import {
   GOAL_OPTIONS,
 } from '../utils/body-analysis.js';
 import { formatFullDate } from '../utils/format-date.js';
+import { useMiniSnsNavigate } from '../hooks/use-mini-sns-navigate.js';
 
 /**
  * MyPage - 마이페이지 (프로필 · 내 신체 정보와 분석 결과 · 내 게시물)
@@ -32,7 +32,7 @@ import { formatFullDate } from '../utils/format-date.js';
  * <Route path="/me" element={ <RequireAuth><MyPage /></RequireAuth> } />
  */
 function MyPage() {
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
   const { profile, refreshProfile, signOut } = useAuth();
   const { body, isLoading } = useBodyProfile();
   const [isEditOpen, setIsEditOpen] = useState(false);

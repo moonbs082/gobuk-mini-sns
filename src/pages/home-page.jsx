@@ -1,4 +1,4 @@
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
@@ -12,6 +12,8 @@ import { useAuth } from '../hooks/use-auth.js';
 import { useBodyProfile } from '../hooks/use-body-profile.js';
 import { readOnboarding } from '../utils/onboarding-storage.js';
 import { buildWeeklySchedule } from '../utils/workout-schedule.js';
+import { useMiniSnsNavigate } from '../hooks/use-mini-sns-navigate.js';
+import { toMiniSnsPath } from '../utils/mini-sns-path.js';
 
 /**
  * HomePage - 메인(홈) 화면
@@ -23,13 +25,13 @@ import { buildWeeklySchedule } from '../utils/workout-schedule.js';
  * <Route path="/" element={ <HomePage /> } />
  */
 function HomePage() {
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
   const { session, profile, isLoading: isAuthLoading } = useAuth();
   const { body } = useBodyProfile();
 
   /** 처음 방문(로그인 X, 신체 정보 X)이면 첫 페이지(온보딩)로 */
   if (!isAuthLoading && !session && !readOnboarding()) {
-    return <Navigate to="/onboarding" replace />;
+    return <Navigate to={ toMiniSnsPath('/onboarding') } replace />;
   }
 
   const schedule = body ? buildWeeklySchedule(body.weeklyCount, body.targetParts) : null;

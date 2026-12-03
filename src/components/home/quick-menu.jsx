@@ -1,10 +1,10 @@
-import { useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlineOutlined';
 import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined';
+import { useMiniSnsNavigate } from '../../hooks/use-mini-sns-navigate.js';
 
 const QUICK_ITEMS = [
   { path: '/me', label: '마이페이지', icon: <PersonOutlineIcon />, color: 'primary.main' },
@@ -22,7 +22,7 @@ const QUICK_ITEMS = [
  * <QuickMenu />
  */
 function QuickMenu() {
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
 
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 1 }}>

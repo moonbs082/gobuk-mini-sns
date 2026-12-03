@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import Alert from '@mui/material/Alert';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
@@ -18,6 +18,7 @@ import { toKoreanErrorMessage } from '../utils/db-error.js';
 import { formatRelativeDate } from '../utils/format-date.js';
 import { isPostLiked, setPostLiked } from '../utils/liked-posts.js';
 import { fetchPost } from '../utils/post-api.js';
+import { useMiniSnsNavigate } from '../hooks/use-mini-sns-navigate.js';
 
 /**
  * PostDetailPage - 게시물 상세 (이미지 · 내용 · 좋아요 · 댓글 · 삭제)
@@ -29,7 +30,7 @@ import { fetchPost } from '../utils/post-api.js';
  */
 function PostDetailPage() {
   const { postId } = useParams();
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
   const { profile } = useAuth();
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(true);

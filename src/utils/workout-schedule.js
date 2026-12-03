@@ -43,7 +43,7 @@ function getMonday(baseDate) {
  * @param {number} weeklyCount - 주간 운동 횟수
  * @param {string[]} targetParts - 키우고 싶은 부위 값 목록
  * @param {Date} baseDate - 기준 날짜 [기본값: 오늘]
- * @returns {Array<{ key: string, dayName: string, dateNumber: number, isWorkout: boolean, isToday: boolean, isPast: boolean, focus: string }>}
+ * @returns {Array<{ key: string, dayName: string, dateNumber: number, isWorkout: boolean, isToday: boolean, isPast: boolean, focus: string, part: string }>}
  */
 export function buildWeeklySchedule(weeklyCount, targetParts, baseDate = new Date()) {
   const monday = getMonday(baseDate);
@@ -58,8 +58,10 @@ export function buildWeeklySchedule(weeklyCount, targetParts, baseDate = new Dat
     const key = toDateKey(date);
     const isWorkout = workoutDays.includes(index);
     let focus = '휴식';
+    let part = '';
     if (isWorkout) {
-      focus = `${findLabel(BODY_PART_OPTIONS, parts[workoutIndex % parts.length])} 집중`;
+      part = parts[workoutIndex % parts.length];
+      focus = `${findLabel(BODY_PART_OPTIONS, part)} 집중`;
       workoutIndex += 1;
     }
     return {
@@ -70,6 +72,7 @@ export function buildWeeklySchedule(weeklyCount, targetParts, baseDate = new Dat
       isToday: key === todayKey,
       isPast: key < todayKey,
       focus,
+      part,
     };
   });
 }

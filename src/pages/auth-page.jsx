@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
@@ -15,10 +15,11 @@ import EmailAuthForm from '../components/auth/email-auth-form.jsx';
 import PhoneAuthForm from '../components/auth/phone-auth-form.jsx';
 import SocialLoginButtons from '../components/auth/social-login-buttons.jsx';
 import { useAuth } from '../hooks/use-auth.js';
+import { useMiniSnsNavigate } from '../hooks/use-mini-sns-navigate.js';
 
 /**
  * AuthPage - 로그인 / 회원가입 (이메일 · SNS · 휴대폰 번호)
- * 온보딩이 끝나면 회원가입 탭으로 바로 이어진다.
+ * 신체 분석(온보딩)이 끝나면 회원가입 탭으로 바로 이어지고, 가입 후 원래 가려던 화면(기본: 홈)으로 이동한다.
  *
  * Props: 없음
  *
@@ -27,7 +28,7 @@ import { useAuth } from '../hooks/use-auth.js';
  */
 function AuthPage() {
   const location = useLocation();
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
   const { session } = useAuth();
   const [mode, setMode] = useState(location.state?.mode === 'signup' ? 'signup' : 'login');
   const [method, setMethod] = useState('email');
@@ -36,14 +37,19 @@ function AuthPage() {
 
   const redirectPath = location.state?.from || '/';
 
-  /** 로그인되면(SNS 로그인 복귀 포함) 원래 가려던 화면으로 */
+  /** 로그인 / 가입 후 원래 가려던 화면으로 */
+  const goAfterAuth = useCallback(() => {
+    navigate(redirectPath, { replace: true });
+  }, [navigate, redirectPath]);
+
+  /** 로그인되면(SNS 로그인 복귀 포함) 다음 화면으로 */
   useEffect(() => {
     if (session) {
-      navigate(redirectPath, { replace: true });
+      goAfterAuth();
     }
-  }, [session, navigate, redirectPath]);
+  }, [session, goAfterAuth]);
 
-  const handleSuccess = () => navigate(redirectPath, { replace: true });
+  const handleSuccess = goAfterAuth;
 
   const handleModeChange = (_event, nextMode) => {
     setMode(nextMode);
@@ -55,8 +61,8 @@ function AuthPage() {
     <Box>
       <Box sx={{ textAlign: 'center', mb: 3 }}>
         <Typography component="h1" sx={{ fontSize: { xs: '1.9rem', md: '2.4rem' }, fontWeight: 900, lineHeight: 1.1 }}>
-          Healthy Muscle
-          <Box component="span" sx={{ display: 'block', color: 'secondary.main' }}>Making</Box>
+          Building Healthy
+          <Box component="span" sx={{ display: 'block', color: 'secondary.main' }}>Muscles</Box>
         </Typography>
         <Typography sx={{ color: 'text.secondary', mt: 1 }}>
           { mode === 'signup' ? '분석 결과를 저장하고 운동 기록을 시작하세요' : '다시 오신 걸 환영해요' }

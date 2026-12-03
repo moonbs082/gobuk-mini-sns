@@ -44,6 +44,8 @@ export function toBodyProfileRow(body, userId) {
     height_cm: body.heightCm,
     weight_kg: body.weightKg,
     age: body.age,
+    /** 운동 수준 질문이 생기기 전에 저장된 정보는 값이 없으므로 null 로 저장 */
+    fitness_level: body.fitnessLevel || null,
     goal: toGoalText(body.goal),
     target_parts: body.targetParts,
     weekly_count: body.weeklyCount,
@@ -62,6 +64,7 @@ export function fromBodyProfileRow(row) {
     heightCm: Number(row.height_cm),
     weightKg: Number(row.weight_kg),
     age: row.age,
+    fitnessLevel: row.fitness_level ?? '',
     goal: toGoalList(row.goal),
     targetParts: row.target_parts ?? [],
     weeklyCount: row.weekly_count,

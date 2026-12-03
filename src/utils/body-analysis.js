@@ -37,6 +37,13 @@ export const WEEKLY_COUNT_OPTIONS = [
   { value: 6, label: '주 6회 이상', description: '상급자 루틴' },
 ];
 
+export const FITNESS_LEVEL_OPTIONS = [
+  { value: 'beginner', label: '입문', description: '운동을 거의 해 본 적이 없어요' },
+  { value: 'novice', label: '초급', description: '가끔 운동하지만 아직 익숙하지 않아요' },
+  { value: 'intermediate', label: '중급', description: '꾸준히 운동하고 기본 동작은 익숙해요' },
+  { value: 'advanced', label: '상급', description: '오랫동안 운동해서 고강도 루틴도 가능해요' },
+];
+
 /**
  * value 로 옵션 label 찾기
  * @param {Array<{ value: any, label: string }>} options - 옵션 목록

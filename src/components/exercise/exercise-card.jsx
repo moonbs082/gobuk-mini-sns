@@ -5,6 +5,7 @@ import CardActionArea from '@mui/material/CardActionArea';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import { BODY_PART_OPTIONS, findLabel } from '../../utils/body-analysis.js';
+import { toMiniSnsPath } from '../../utils/mini-sns-path.js';
 
 /**
  * ExerciseCard 컴포넌트 - 운동 자세 목록의 카드 한 개
@@ -20,7 +21,7 @@ function ExerciseCard({ exercise }) {
     <Card elevation={ 0 } sx={{ borderRadius: 3, border: 1, borderColor: 'grey.200', height: '100%' }}>
       <CardActionArea
         component={ RouterLink }
-        to={ `/exercises/${exercise.id}` }
+        to={ toMiniSnsPath(`/exercises/${exercise.id}`) }
         sx={{ display: 'flex', alignItems: 'center', gap: 2, p: 2, height: '100%', justifyContent: 'flex-start' }}
       >
         <Box

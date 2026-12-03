@@ -1,7 +1,9 @@
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useAuth } from '../../hooks/use-auth.js';
+import { useMiniSnsPathname } from '../../hooks/use-mini-sns-pathname.js';
+import { toMiniSnsPath } from '../../utils/mini-sns-path.js';
 
 /**
  * RequireAuth 컴포넌트 - 로그인하지 않은 사용자를 로그인 화면으로 보냄
@@ -14,7 +16,7 @@ import { useAuth } from '../../hooks/use-auth.js';
  */
 function RequireAuth({ children }) {
   const { session, isLoading } = useAuth();
-  const location = useLocation();
+  const pathname = useMiniSnsPathname();
 
   if (isLoading) {
     return (
@@ -25,7 +27,7 @@ function RequireAuth({ children }) {
   }
 
   if (!session) {
-    return <Navigate to="/auth" replace state={{ from: location.pathname }} />;
+    return <Navigate to={ toMiniSnsPath('/auth') } replace state={{ from: pathname }} />;
   }
 
   return children;

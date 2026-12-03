@@ -1,4 +1,3 @@
-import { useLocation, useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Drawer from '@mui/material/Drawer';
@@ -7,6 +6,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
@@ -15,6 +15,9 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlineOutlined';
 import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined';
 import { useAuth } from '../../hooks/use-auth.js';
+import { useMiniSnsNavigate } from '../../hooks/use-mini-sns-navigate.js';
+import { useMiniSnsPathname } from '../../hooks/use-mini-sns-pathname.js';
+import { PORTFOLIO_URL } from '../../utils/mini-sns-path.js';
 
 /** 위에서 아래 순서대로 배치되는 메뉴 */
 const MENU_ITEMS = [
@@ -42,12 +45,18 @@ const SUB_MENU_ITEMS = [
  */
 function SideMenu({ isOpen, onClose }) {
   const { profile, signOut } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useMiniSnsNavigate();
+  const pathname = useMiniSnsPathname();
 
   const handleMove = (path) => {
     onClose();
     navigate(path);
+  };
+
+  /** 따로 배포된 포트폴리오 사이트로 이동 */
+  const handleGoPortfolio = () => {
+    onClose();
+    window.location.href = PORTFOLIO_URL;
   };
 
   const handleSignOut = async () => {
@@ -59,7 +68,7 @@ function SideMenu({ isOpen, onClose }) {
   const renderItem = (item) => (
     <ListItemButton
       key={ item.path }
-      selected={ location.pathname === item.path }
+      selected={ pathname === item.path }
       onClick={ item.onClick ?? (() => handleMove(item.path)) }
       sx={{
         minHeight: 56,
@@ -80,8 +89,8 @@ function SideMenu({ isOpen, onClose }) {
       <Box sx={{ width: 280, height: '100%', display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ bgcolor: 'primary.main', color: 'common.white', px: 3, py: 3 }}>
           <Box sx={{ fontSize: '1.25rem', fontWeight: 900, lineHeight: 1.2 }}>
-            Healthy Muscle
-            <Box component="span" sx={{ color: 'secondary.main' }}> Making</Box>
+            Building Healthy
+            <Box component="span" sx={{ color: 'secondary.main' }}> Muscles</Box>
           </Box>
           <Box sx={{ fontSize: '0.875rem', color: 'grey.400', mt: 1 }}>
             { profile ? `${profile.display_name} 님, 오늘도 화이팅!` : '로그인하고 기록을 시작하세요' }
@@ -94,6 +103,12 @@ function SideMenu({ isOpen, onClose }) {
 
         <Box sx={{ mt: 'auto', pb: 2 }}>
           <Divider sx={{ mx: 2, mb: 1 }} />
+          { renderItem({
+            path: '#portfolio',
+            label: '포트폴리오 보러 가기',
+            icon: <ArrowBackRoundedIcon />,
+            onClick: handleGoPortfolio,
+          }) }
           { profile
             ? renderItem({ path: '#logout', label: '로그아웃', icon: <LogoutIcon />, onClick: handleSignOut })
             : renderItem({ path: '/auth', label: '로그인 / 회원가입', icon: <LoginIcon /> }) }

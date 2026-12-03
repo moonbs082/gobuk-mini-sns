@@ -173,35 +173,50 @@ export const EXERCISES = [
   },
 ];
 
-/** 아픈 부위별 추천 운동 (재활 · 통증 완화) */
+/**
+ * 아픈 부위별 추천 운동 (재활 · 통증 완화)
+ * - stretches: { name: 이름, dose: 횟수 · 시간, videoId: 유튜브 영상 id }
+ */
 export const PAIN_RECOMMENDATIONS = [
   {
     id: 'neck',
     label: '거북목 · 목 뻐근함',
     advice: '등 상부를 강화하고 가슴 앞쪽을 늘려 머리가 앞으로 쏠리는 자세를 바로잡아요.',
     exerciseIds: ['lat-pulldown', 'seated-row'],
-    stretches: ['턱 당기기(친 턱) 10회 × 3세트', '문틀 가슴 스트레칭 30초 × 3회'],
+    stretches: [
+      { name: '턱 당기기(친 턱)', dose: '10회 × 3세트', videoId: 'PaIzpXp33Sc' },
+      { name: '문틀 가슴 스트레칭', dose: '30초 × 3회', videoId: 'o3Hra5mBf74' },
+    ],
   },
   {
     id: 'shoulder',
     label: '어깨 통증 · 라운드 숄더',
     advice: '무거운 미는 운동은 잠시 줄이고, 당기는 운동으로 앞뒤 균형을 맞춰요.',
     exerciseIds: ['seated-row', 'lat-pulldown'],
-    stretches: ['밴드 풀어파트 15회 × 3세트', '벽 엔젤 10회 × 2세트'],
+    stretches: [
+      { name: '밴드 풀어파트', dose: '15회 × 3세트', videoId: '3ii1-7HIWug' },
+      { name: '벽 엔젤', dose: '10회 × 2세트', videoId: 'TRmcwKL4I7o' },
+    ],
   },
   {
     id: 'back',
     label: '허리 통증',
     advice: '코어와 엉덩이 근육을 먼저 깨워서 허리가 혼자 버티지 않게 해요.',
     exerciseIds: ['plank', 'leg-press'],
-    stretches: ['고양이-소 자세 10회', '글루트 브릿지 15회 × 3세트'],
+    stretches: [
+      { name: '고양이-소 자세', dose: '10회', videoId: 'Kvc9R9ejXWQ' },
+      { name: '글루트 브릿지', dose: '15회 × 3세트', videoId: 'mzkEGINGUTc' },
+    ],
   },
   {
     id: 'knee',
     label: '무릎 통증',
     advice: '가동범위를 줄인 하체 운동으로 무릎 주변 근육을 천천히 강화해요.',
     exerciseIds: ['leg-press'],
-    stretches: ['허벅지 앞쪽 폼롤러 1분', '월 싯(벽 기대 앉기) 30초 × 3회'],
+    stretches: [
+      { name: '허벅지 앞쪽 폼롤러', dose: '1분', videoId: 'E4wdZyDeksY' },
+      { name: '월 싯(벽 기대 앉기)', dose: '30초 × 3회', videoId: 'B9QI2czDo9M' },
+    ],
   },
 ];
 

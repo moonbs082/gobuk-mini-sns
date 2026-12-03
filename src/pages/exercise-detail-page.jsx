@@ -1,15 +1,18 @@
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Paper from '@mui/material/Paper';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import PageTitle from '../components/common/page-title.jsx';
+import Posture3DViewer from '../components/exercise/posture-3d-viewer.jsx';
 import PostureVideoChecker from '../components/exercise/posture-video-checker.jsx';
 import SectionTitle from '../components/ui/section-title.jsx';
 import { findExercise } from '../utils/exercise-data.js';
+import { useMiniSnsNavigate } from '../hooks/use-mini-sns-navigate.js';
+import { toMiniSnsPath } from '../utils/mini-sns-path.js';
 
 /**
- * ExerciseDetailPage - 운동 하나의 기구 사용법 · 체크포인트 · 효과 · 주의사항 · 자세 영상 비교
+ * ExerciseDetailPage - 운동 하나의 3D 자세 보기 · 기구 사용법 · 체크포인트 · 효과 · 주의사항 · 자세 영상 비교
  *
  * Props: 없음 (URL 의 :exerciseId 사용)
  *
@@ -18,11 +21,11 @@ import { findExercise } from '../utils/exercise-data.js';
  */
 function ExerciseDetailPage() {
   const { exerciseId } = useParams();
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
   const exercise = findExercise(exerciseId);
 
   if (!exercise) {
-    return <Navigate to="/exercises" replace />;
+    return <Navigate to={ toMiniSnsPath('/exercises') } replace />;
   }
 
   const paperSx = { p: { xs: 2, md: 3 }, borderRadius: 4, border: 1, borderColor: 'grey.200' };
@@ -35,6 +38,11 @@ function ExerciseDetailPage() {
         </IconButton>
         <PageTitle title={ exercise.name } subtitle={ `${exercise.equipment} · ${exercise.level}` } />
       </Box>
+
+      <Paper elevation={ 0 } sx={ paperSx }>
+        <SectionTitle>운동 자세 3D 보기</SectionTitle>
+        <Posture3DViewer key={ exercise.id } exerciseId={ exercise.id } exerciseName={ exercise.name } />
+      </Paper>
 
       <Paper elevation={ 0 } sx={ paperSx }>
         <SectionTitle>기구 사용법 · 동작 순서</SectionTitle>

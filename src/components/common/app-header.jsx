@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
@@ -7,6 +6,7 @@ import Toolbar from '@mui/material/Toolbar';
 import MenuIcon from '@mui/icons-material/Menu';
 import LoginBanner from './login-banner.jsx';
 import SideMenu from './side-menu.jsx';
+import { useMiniSnsNavigate } from '../../hooks/use-mini-sns-navigate.js';
 
 /**
  * AppHeader 컴포넌트 - 좌측 햄버거 메뉴(하양) / 가운데 타이틀 / 우측 원형 로그인 배너
@@ -19,7 +19,7 @@ import SideMenu from './side-menu.jsx';
  */
 function AppHeader({ isTitleHidden = false }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
 
   return (
     <>
@@ -50,7 +50,7 @@ function AppHeader({ isTitleHidden = false }) {
               visibility: isTitleHidden ? 'hidden' : 'visible',
             }}
           >
-            Healthy Muscle <Box component="span" sx={{ color: 'secondary.main' }}>Making</Box>
+            Building Healthy <Box component="span" sx={{ color: 'secondary.main' }}>Muscles</Box>
           </Box>
 
           <Box sx={{ pr: 0.5 }}>

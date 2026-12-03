@@ -11,6 +11,7 @@ import { supabase } from '../../lib/supabase.js';
 import { useAuth } from '../../hooks/use-auth.js';
 import { formatRelativeDate } from '../../utils/format-date.js';
 import { toKoreanErrorMessage } from '../../utils/db-error.js';
+import { toMiniSnsPath } from '../../utils/mini-sns-path.js';
 
 /**
  * CommentSection 컴포넌트 - 게시물의 댓글 목록과 댓글 입력창
@@ -126,7 +127,7 @@ function CommentSection({ postId, onCountChange }) {
         </Box>
       ) : (
         <Box sx={{ fontSize: '0.875rem', color: 'text.secondary' }}>
-          <RouterLink to="/auth">로그인</RouterLink>하고 댓글을 남겨보세요.
+          <RouterLink to={ toMiniSnsPath('/auth') }>로그인</RouterLink>하고 댓글을 남겨보세요.
         </Box>
       ) }
     </Box>

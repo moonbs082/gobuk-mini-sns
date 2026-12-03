@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -14,6 +13,7 @@ import { supabase } from '../lib/supabase.js';
 import { useAuth } from '../hooks/use-auth.js';
 import { toKoreanErrorMessage } from '../utils/db-error.js';
 import { trackUnsplashDownload } from '../utils/unsplash.js';
+import { useMiniSnsNavigate } from '../hooks/use-mini-sns-navigate.js';
 
 const STEPS = ['내용 입력', '이미지 선택', '확인 후 게시'];
 const MAX_CAPTION = 2200;
@@ -28,7 +28,7 @@ const MAX_CAPTION = 2200;
  * <Route path="/posts/new" element={ <RequireAuth><PostCreatePage /></RequireAuth> } />
  */
 function PostCreatePage() {
-  const navigate = useNavigate();
+  const navigate = useMiniSnsNavigate();
   const { profile } = useAuth();
   const [activeStep, setActiveStep] = useState(0);
   const [caption, setCaption] = useState('');

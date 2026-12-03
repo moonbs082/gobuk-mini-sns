@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import SectionTitle from '../ui/section-title.jsx';
 import StatCard from '../ui/stat-card.jsx';
+import DayWorkoutDetail from '../workout/day-workout-detail.jsx';
+import StretchGuide from '../workout/stretch-guide.jsx';
 import WeeklyPlan from '../workout/weekly-plan.jsx';
 import { analyzeBody, formatGoalLabels } from '../../utils/body-analysis.js';
 import { recommendExercises } from '../../utils/exercise-data.js';
@@ -10,18 +13,23 @@ import { buildWeeklySchedule } from '../../utils/workout-schedule.js';
 
 /**
  * AnalysisReport 컴포넌트 - 신체 정보 분석 결과
- * (현재 몸 상태 · 하루 칼로리 소모량 · 근력 향상 시기와 정도 · 이번 주 운동 일정 · 추천 운동)
+ * (현재 몸 상태 · 하루 칼로리 소모량 · 근력 향상 시기와 정도 · 이번 주 운동 일정(날짜 클릭 시 운동·스트레칭) · 운동 전/후 스트레칭 · 추천 운동)
  *
  * Props:
- * @param {object} body - 신체 정보 { gender, heightCm, weightKg, age, goal, targetParts, weeklyCount } [Required]
+ * @param {object} body - 신체 정보 { gender, heightCm, weightKg, age, fitnessLevel, goal, targetParts, weeklyCount } [Required]
  * @param {boolean} isCompact - 추천 운동 영역 숨김 여부 [Optional, 기본값: false]
  *
  * Example usage:
  * <AnalysisReport body={ body } />
  */
 function AnalysisReport({ body, isCompact = false }) {
+  const [selectedDateKey, setSelectedDateKey] = useState('');
   const result = analyzeBody(body);
   const schedule = buildWeeklySchedule(body.weeklyCount, body.targetParts);
+  const selectedDay = schedule.find((day) => day.key === selectedDateKey && day.isWorkout);
+
+  /** 같은 날짜를 다시 누르면 상세 안내를 닫는다 */
+  const handleSelectDay = (day) => setSelectedDateKey((prev) => (prev === day.key ? '' : day.key));
   const recommended = recommendExercises(body.targetParts).slice(0, 4);
   const maxPercent = Math.max(...result.strengthTimeline.map((item) => item.percent), 1);
 
@@ -80,7 +88,19 @@ function AnalysisReport({ body, isCompact = false }) {
 
       <Box>
         <SectionTitle>이번 주 운동 일정</SectionTitle>
-        <WeeklyPlan schedule={ schedule } />
+        <WeeklyPlan schedule={ schedule } selectedDateKey={ selectedDateKey } onSelectDay={ handleSelectDay } hasDayList={ false } />
+        { selectedDay ? (
+          <DayWorkoutDetail key={ selectedDay.key } day={ selectedDay } fitnessLevel={ body.fitnessLevel } />
+        ) : (
+          <Box sx={{ mt: 2, p: 1.5, borderRadius: 2, bgcolor: 'grey.100', textAlign: 'center', fontSize: '0.85rem', color: 'text.secondary' }}>
+            운동하는 날짜를 누르면 그날 할 운동과 스트레칭을 볼 수 있어요.
+          </Box>
+        ) }
+      </Box>
+
+      <Box>
+        <SectionTitle>운동 전/후 스트레칭</SectionTitle>
+        <StretchGuide targetParts={ body.targetParts } />
       </Box>
 
       { !isCompact && (
