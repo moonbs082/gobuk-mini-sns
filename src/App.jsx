@@ -22,7 +22,7 @@ const FULL_SCREEN_PATHS = ['/onboarding', '/auth'];
 
 /**
  * App 컴포넌트 - mini_sns(AI 스마트 운동) 화면 레이아웃과 페이지 라우팅
- * 첫 방문자는 홈에서 신체 분석(onboarding) 화면으로 안내된다.
+ * 사이트에 들어오면 신체 분석(onboarding) 화면부터 시작한다. (main.jsx 참고)
  *
  * Props: 없음
  *
