@@ -6,6 +6,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import HeroBanner from '../components/home/hero-banner.jsx';
 import QuickMenu from '../components/home/quick-menu.jsx';
 import SplitBackground from '../components/home/split-background.jsx';
+import SplitCards from '../components/home/split-cards.jsx';
 import PostFeed from '../components/post/post-feed.jsx';
 import SectionTitle from '../components/ui/section-title.jsx';
 import WeeklyPlanWithDetail from '../components/workout/weekly-plan-with-detail.jsx';
@@ -53,6 +54,9 @@ function HomePage() {
         <Box sx={{ mx: { xs: -2, sm: 0 }, mt: { xs: -2, sm: 0 } }}>
           <HeroBanner greeting={ greeting } />
         </Box>
+
+        {/* 좁은 화면 전용: 넓은 화면 좌우 before / <after> 패널의 바로가기 역할 */}
+        <SplitCards />
 
         <Paper elevation={ 0 } sx={{ ...paperSx, py: { xs: 1, md: 2 } }}>
           <QuickMenu />

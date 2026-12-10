@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
+import AppFooter from './components/common/app-footer.jsx';
 import AppHeader from './components/common/app-header.jsx';
 import RequireAuth from './components/common/require-auth.jsx';
 import { useMiniSnsPathname } from './hooks/use-mini-sns-pathname.js';
@@ -63,6 +64,7 @@ function App() {
           </Routes>
         </Container>
       </Box>
+      { !isFullScreen && <AppFooter /> }
     </>
   );
 }
